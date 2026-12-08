@@ -1,12 +1,140 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-<title>Page Title</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart's Personal Website</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?version=0.3">
 </head>
+
 <body>
 
-<h1>My First WEBPROG Heading</h1>
-<p>My first paragraph.</p>
+    <div class="cover">
+        <img src="../image/image1.jpg" alt="Photo of Heart">
+        <h1>Personal Profile Web Page</h1>
+        <p>♡ Elyza Heart A. Luego ♡</p>
+        <div class="menu">
+            <a href="#about">About Me</a>
+            <a href="#education">Education</a>
+            <a href="#goals">Goals</a>
+            <a href="#gallery">Gallery</a>
+        </div>
+    </div>
+
+    <div class="page">
+
+        <div class="box" id="about">
+            <h2>About Me</h2>
+            <p>Hello! My name is <b>Elyza Heart A. Luego</b>, but my friends usually call me <b>Heart</b>.</p>
+            <p>I would describe myself as a lazy but hardworking person. I sometimes cram my schoolworks, but I always manage to get things done and submit them on time.</p>
+            <p>I consider myself a responsible person whenever I am given tasks. I am also an introvert who enjoys quieter environments and spending time with people I am comfortable with.</p>
+            <p><b>Fun fact:</b> I may procrastinate sometimes, but I always find a way to get things done!</p>
+        </div>
+
+        <div class="box" id="education">
+            <h2>Education / Achievements</h2>
+            <p>Here is a little overview of my educational background throughout high school.</p>
+            <table>
+                <tr>
+                    <th>Grade Level</th>
+                    <th>School</th>
+                    <th>Location</th>
+                </tr>
+                <tr>
+                    <td>Grade 9 - 10</td>
+                    <td>Villaba National High School</td>
+                    <td>Villaba, Leyte</td>
+                </tr>
+                <tr>
+                    <td>Grade 11</td>
+                    <td>Holy Child High School</td>
+                    <td>Villaba, Leyte</td>
+                </tr>
+                <tr>
+                    <td>Grade 12</td>
+                    <td>Brixton Senior High School</td>
+                    <td>Caloocan City</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="box">
+            <h2>My Course</h2>
+            <p>I am currently taking <b>Computer Science (CS251)</b>. I initially decided to try coding out of curiosity, but when I started learning more about it, I realized that I actually enjoyed it.</p>
+            <p>I am still learning, but I look forward to discovering more about programming and technology.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md">
+                <div class="box">
+                    <h2>IT Experience</h2>
+                    <p>Throughout my studies, I have had the chance to explore different programming languages and technologies.</p>
+                    <p>Some of the things I have learned include:</p>
+                    <ul>
+                        <li>Python Programming</li>
+                        <li>Java Programming</li>
+                        <li>HTML and Web Development</li>
+                        <li>UI/UX Design</li>
+                    </ul>
+                    <p>I also worked on a UI/UX project called <b>CommunityLink</b>, where I experienced designing an application and learning how users interact with it.</p>
+                </div>
+            </div>
+            <div class="col-md">
+                <div class="box">
+                    <h2>Hobbies / Interests</h2>
+                    <p>During my free time, I enjoy watching K-dramas, listening to K-pop, playing online games, and browsing the internet.</p>
+                    <p>Some of my favorite activities are:</p>
+                    <ol>
+                        <li>Watching K-dramas</li>
+                        <li>Listening to K-pop</li>
+                        <li>Playing online games</li>
+                        <li>Browsing the internet</li>
+                        <li>Going out with family and friends</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="box" id="goals">
+            <h2>Goals in Life / Dream</h2>
+            <p>One of my goals is to finish my degree and find a job where I can use the skills I learned in college. I want to become financially stable, support my family, and enjoy the things I worked hard for.</p>
+            <p>My dream is to travel around the world and experience different places and cultures. I also hope to find a job that allows me to work online while traveling.</p>
+            <p><b>My reminder:</b> <i>"Work hard now so I can enjoy the little things later."</i></p>
+        </div>
+
+        <div class="box" id="gallery">
+            <h2>Picture Gallery</h2>
+            <p>A little peek into my life through pictures: my coffee, our gala, and other moments I want to remember.</p>
+            <button type="button" onclick="showPictures()">Show / Hide Pictures</button>
+            <div class="gallery" id="pictures">
+                <img src="../image/image2.jpg" alt="My life picture 2">
+                <img src="../image/image3.jpg" alt="My life picture 3">
+                <img src="../image/image4.jpg" alt="My life picture 4">
+                <img src="../image/image5.jpg" alt="My life picture 5">
+                <img src="../image/image6.jpg" alt="My life picture 6">
+                <img src="../image/image7.jpg" alt="My life picture 7">
+                <img src="../image/image8.jpg" alt="My life picture 8">
+                <img src="../image/image9.jpg" alt="My life picture 9">
+                <img src="../image/image10.jpg" alt="My life picture 10">
+                <img src="../image/image11.jpg" alt="My life picture 11">
+                <img src="../image/image12.jpg" alt="My life picture 12">
+                <img src="../image/image13.jpg" alt="My life picture 13">
+                <img src="../image/image14.jpg" alt="My life picture 14">
+                <img src="../image/image15.jpg" alt="My life picture 15">
+            </div>
+            <p class="caption">Little moments, favorite people, and happy memories. ♡</p>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <h3>Thank you for visiting my website! ♡</h3>
+        <p>Created by Elyza Heart A. Luego</p>
+    </div>
+
+    <script src="js/script.js"></script>
 
 </body>
 </html>
