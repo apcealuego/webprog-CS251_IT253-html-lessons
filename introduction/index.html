@@ -125,24 +125,14 @@
 
         <div class="window gallery-box" id="gallery">
             <div class="titlebar"><h2>Picture Gallery</h2><span>_ □ x</span></div>
-            <div class="content">
+       
+            <div class="content" id="gallery-app">
                 <p>A little peek into my life through pictures: my coffee, our gala, and other moments I want to remember.</p>
-                <button type="button" onclick="showPictures()">Show / Hide Pictures</button>
-                <div class="gallery" id="pictures">
-                    <img src="../image/image2.jpg" alt="My life picture 2">
-                    <img src="../image/image3.jpg" alt="My life picture 3">
-                    <img src="../image/image4.jpg" alt="My life picture 4">
-                    <img src="../image/image5.jpg" alt="My life picture 5">
-                    <img src="../image/image6.jpg" alt="My life picture 6">
-                    <img src="../image/image7.jpg" alt="My life picture 7">
-                    <img src="../image/image8.jpg" alt="My life picture 8">
-                    <img src="../image/image9.jpg" alt="My life picture 9">
-                    <img src="../image/image10.jpg" alt="My life picture 10">
-                    <img src="../image/image11.jpg" alt="My life picture 11">
-                    <img src="../image/image12.jpg" alt="My life picture 12">
-                    <img src="../image/image13.jpg" alt="My life picture 13">
-                    <img src="../image/image14.jpg" alt="My life picture 14">
-                    <img src="../image/image15.jpg" alt="My life picture 15">
+             
+                <button type="button" @click="showPictures = !showPictures">Show / Hide Pictures</button>
+                <div class="gallery" id="pictures" v-show="showPictures">
+                   
+                    <img v-for="pic in pictures" :src="pic.src" :alt="pic.alt">
                 </div>
                 <p class="caption">Little moments, favorite people, and happy memories. ♡</p>
             </div>
@@ -159,6 +149,37 @@
         <p>Created by Elyza Heart A. Luego</p>
     </div>
 
+    <script src="js/script.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    showPictures: true,
+                    pictures: [
+                        { src: "../image/image2.jpg", alt: "My life picture 2" },
+                        { src: "../image/image3.jpg", alt: "My life picture 3" },
+                        { src: "../image/image4.jpg", alt: "My life picture 4" },
+                        { src: "../image/image5.jpg", alt: "My life picture 5" },
+                        { src: "../image/image6.jpg", alt: "My life picture 6" },
+                        { src: "../image/image7.jpg", alt: "My life picture 7" },
+                        { src: "../image/image8.jpg", alt: "My life picture 8" },
+                        { src: "../image/image9.jpg", alt: "My life picture 9" },
+                        { src: "../image/image10.jpg", alt: "My life picture 10" },
+                        { src: "../image/image11.jpg", alt: "My life picture 11" },
+                        { src: "../image/image12.jpg", alt: "My life picture 12" },
+                        { src: "../image/image13.jpg", alt: "My life picture 13" },
+                        { src: "../image/image14.jpg", alt: "My life picture 14" },
+                        { src: "../image/image15.jpg", alt: "My life picture 15" }
+                    ]
+                };
+            }
+        }).mount("#gallery-app");
+    </script>
+
+</body>
+</html>
     <script src="js/script.js"></script>
 
 </body>
