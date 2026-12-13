@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Heart's Personal Website</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?version=0.5">
+    <link rel="stylesheet" href="css/style.css?version=0.6">
 </head>
 
 <body>
@@ -15,7 +15,8 @@
         ✦ welcome to my page ✦ a peek into my life ✦ made with love ✦ welcome to my page ✦
     </div>
 
-    <div class="container bento">
+    <!-- changed it so bue can control this area -->
+    <div class="container bento" id="app">
 
         <div class="hero">
             <h1>Sneak Peek of My Life</h1>
@@ -25,6 +26,8 @@
                 <a href="#education">Education</a>
                 <a href="#goals">Goals</a>
                 <a href="#gallery">Gallery</a>
+                <a href="#guestbook">Guestbook</a>
+                <a href="#" class="more-btn" @click.prevent="showMore = true">More About Me</a>
             </div>
         </div>
 
@@ -125,16 +128,101 @@
 
         <div class="window gallery-box" id="gallery">
             <div class="titlebar"><h2>Picture Gallery</h2><span>_ □ x</span></div>
-       
-            <div class="content" id="gallery-app">
+            
+            <div class="content">
                 <p>A little peek into my life through pictures: my coffee, our gala, and other moments I want to remember.</p>
-             
                 <button type="button" @click="showPictures = !showPictures">Show / Hide Pictures</button>
                 <div class="gallery" id="pictures" v-show="showPictures">
-                   
                     <img v-for="pic in pictures" :src="pic.src" :alt="pic.alt">
                 </div>
                 <p class="caption">Little moments, favorite people, and happy memories. ♡</p>
+            </div>
+        </div>
+
+        <!-- guestbook -->
+        <div class="window guestbook" id="guestbook">
+            <div class="titlebar"><h2>Guestbook</h2><span>_ □ x</span></div>
+            <div class="content">
+                <h3 class="section-title">Let me know you visited!</h3>
+                <div class="guestbook-layout">
+
+                    <div class="guest-form">
+                        <label for="guestName">Your name:</label>
+                        <input type="text" id="guestName" v-model="guestName" placeholder="Write your name here">
+
+                        <label for="guestMessage">Your message:</label>
+                        <textarea id="guestMessage" rows="4" v-model="guestMessage" placeholder="Leave a message..."></textarea>
+
+                        <button type="button" @click="signGuestbook">Sign Guestbook ✎</button>
+                    </div>
+
+                    <div class="entries">
+                        <p><b>Visitors who signed:</b></p>
+                        <p v-if="entries.length == 0">No entries yet. Be the first to sign! ♡</p>
+                        <div class="entry" v-for="entry in entries">
+                            <p>{{ entry.message }}</p>
+                            <small>— {{ entry.name }} ♡ {{ entry.date }}</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- connect section -->
+        <div class="window connect" id="connect">
+            <div class="titlebar"><h2>Connect With Me</h2><span>_ □ x</span></div>
+            <div class="content">
+                <p>Connect with me through:</p>
+                <div class="connect-list">
+                    <span><b>Instagram</b> - @zaelyrr</span>
+                    <span><b>LinkedIn</b> - Elyza Heart Luego</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="popup-bg" v-if="showMore">
+            <div class="window popup-box">
+                <div class="titlebar"><h2>More About Me</h2><span>_ □ x</span></div>
+                <div class="content">
+
+                    <div class="tabs">
+                        <button type="button" :class="{ active: tab == 'music' }" @click="tab = 'music'">Music List</button>
+                        <button type="button" :class="{ active: tab == 'manhwa' }" @click="tab = 'manhwa'">Manhwa</button>
+                        <button type="button" :class="{ active: tab == 'kdrama' }" @click="tab = 'kdrama'">K-Dramas</button>
+                    </div>
+
+                    <!-- Music list -->
+                    <div v-show="tab == 'music'">
+                        <h3 class="section-title">Music List</h3>
+                        <div class="song-list">
+                            <div class="song" v-for="song in songs"><span class="play">▶</span>{{ song }}</div>
+                        </div>
+                    </div>
+
+                    <!-- manhwa -->
+                    <div v-show="tab == 'manhwa'">
+                        <h3 class="section-title">Manhwa</h3>
+                        <div class="manhwa-grid">
+                            <div class="manhwa-item" v-for="book in manhwas">
+                                <img :src="book.image" :alt="book.title">
+                                <p>{{ book.title }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- K-dramas -->
+                    <div v-show="tab == 'kdrama'">
+                        <h3 class="section-title">K-Dramas</h3>
+                        <img class="kdrama-img" src="../image/Kdramas.jpg" alt="Collage of my favorite K-dramas">
+                        <p class="caption">{{ kdramas.length }} dramas and counting ♡</p>
+                        <div class="kdrama-list">
+                            <span v-for="drama in kdramas">{{ drama }}</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="close-btn" @click="showMore = false">Close</button>
+                </div>
             </div>
         </div>
 
@@ -172,15 +260,118 @@
                         { src: "../image/image13.jpg", alt: "My life picture 13" },
                         { src: "../image/image14.jpg", alt: "My life picture 14" },
                         { src: "../image/image15.jpg", alt: "My life picture 15" }
-                    ]
+                    ],
+
+                    showMore: false,
+                    tab: "music",
+
+                    songs: [
+                        "Hate that i made you love me",
+                        "drop dead",
+                        "mata sa mata",
+                        "isip",
+                        "la la lost you",
+                        "take a chance with me",
+                        "man i need",
+                        "needy",
+                        "Tally",
+                        "bittersweet",
+                        "about you",
+                        "snow on the beach",
+                        "handlebars",
+                        "ain't in la",
+                        "strawberries and cig"
+                    ],
+
+                    manhwas: [
+                        { title: "villains are destined to die", image: "../image/villains are destined to die.jpg" },
+                        { title: "who made me a princess", image: "../image/who made me a princess.jpg" },
+                        { title: "i'll be the matriarch in this life", image: "../image/i'll be the matriarch in this life.jpg" },
+                        { title: "pharaoh's concubine", image: "../image/pharaoh's concubine.jpg" },
+                        { title: "the villainess turns the hourglass", image: "../image/the villainess turns the hourglass.jpg" },
+                        { title: "actually, i was the real one", image: "../image/actually, i was the real one.jpg" },
+                        { title: "author of my own destiny", image: "../image/author of my own destiny.jpg" },
+                        { title: "doctor elise: the royal lady with the lamp", image: "../image/doctor elise the royal lady with a lamp.jpg" },
+                        { title: "miss not so sidekick", image: "../image/miss not so sidekick.jpg" }
+                    ],
+
+                    kdramas: [
+                        "The Heirs",
+                        "Oh My Venus",
+                        "Descendants of the Sun",
+                        "Goblin",
+                        "Scarlet Heart Ryeo",
+                        "W: two worlds apart",
+                        "While you were sleeping",
+                        "What's wrong with secretary Kim",
+                        "Crash Landing on you",
+                        "Extraordinary you",
+                        "True Beauty",
+                        "Nevertheless",
+                        "2521",
+                        "Business Proposal",
+                        "Alchemy of Souls",
+                        "See you in my 19th life",
+                        "My Demon",
+                        "Queen of Tears",
+                        "Lovely Runner",
+                        "Shooting Stars",
+                        "Love Next Door",
+                        "Dear X",
+                        "Hierarchy",
+                        "Blue Birthday",
+                        "Love Alarm (S1 lang panoorin mo kung ako sayo)",
+                        "The King: Eternal Monarch",
+                        "Doona!",
+                        "Love in the Moonlight",
+                        "Family by Choice",
+                        "Head Over Heels",
+                        "Bon Appetit Your Majesty",
+                        "When Life Gives You Tangerines",
+                        "The Judge from hell",
+                        "Happiness",
+                        "The haunted palace",
+                        "Mr.Plankton",
+                        "I'm not a robot",
+                        "Pinocchio"
+                    ],
+
+                    // guestbook
+                    guestName: "",
+                    guestMessage: "",
+                    entries: []
                 };
+            },
+
+            methods: {
+                signGuestbook() {
+                    if (this.guestName == "" || this.guestMessage == "") {
+                        alert("Please write your name and your message first!");
+                        return;
+                    }
+
+                    this.entries.unshift({
+                        name: this.guestName,
+                        message: this.guestMessage,
+                        date: new Date().toLocaleDateString()
+                    });
+
+                    this.guestName = "";
+                    this.guestMessage = "";
+
+                    localStorage.setItem("guestbook", JSON.stringify(this.entries));
+                }
+            },
+
+            mounted() {
+                const saved = localStorage.getItem("guestbook");
+                if (saved) {
+                    this.entries = JSON.parse(saved);
+                }
             }
-        }).mount("#gallery-app");
+        }).mount("#app");
     </script>
 
 </body>
 </html>
-    <script src="js/script.js"></script>
-
-</body>
 </html>
