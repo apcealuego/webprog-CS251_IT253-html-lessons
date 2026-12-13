@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Heart's Personal Website</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?version=0.6">
+    <link rel="stylesheet" href="css/style.css?version=0.7">
 </head>
 
 <body>
@@ -15,7 +15,6 @@
         ✦ welcome to my page ✦ a peek into my life ✦ made with love ✦ welcome to my page ✦
     </div>
 
-    <!-- changed it so bue can control this area -->
     <div class="container bento" id="app">
 
         <div class="hero">
@@ -128,7 +127,6 @@
 
         <div class="window gallery-box" id="gallery">
             <div class="titlebar"><h2>Picture Gallery</h2><span>_ □ x</span></div>
-            
             <div class="content">
                 <p>A little peek into my life through pictures: my coffee, our gala, and other moments I want to remember.</p>
                 <button type="button" @click="showPictures = !showPictures">Show / Hide Pictures</button>
@@ -139,7 +137,6 @@
             </div>
         </div>
 
-        <!-- guestbook -->
         <div class="window guestbook" id="guestbook">
             <div class="titlebar"><h2>Guestbook</h2><span>_ □ x</span></div>
             <div class="content">
@@ -169,7 +166,6 @@
             </div>
         </div>
 
-        <!-- connect section -->
         <div class="window connect" id="connect">
             <div class="titlebar"><h2>Connect With Me</h2><span>_ □ x</span></div>
             <div class="content">
@@ -177,6 +173,45 @@
                 <div class="connect-list">
                     <span><b>Instagram</b> - @zaelyrr</span>
                     <span><b>LinkedIn</b> - Elyza Heart Luego</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="window resources" id="resources">
+            <div class="titlebar"><h2>Resources</h2><span>_ □ x</span></div>
+            <div class="content">
+                <p>Credits for the websites, videos, and other resources I used while making this website:</p>
+                <div class="res-columns">
+
+                    <div>
+                        <h3 class="res-title">Code &amp; Tutorials</h3>
+                        <ul>
+                            <li><b>Vue.js 3 Framework:</b> Used for the Picture Gallery, "More About Me" pop-up, and Guestbook components – <a href="https://vuejs.org/" target="_blank">vuejs.org</a></li>
+                            <li><b>Telerik Blogs - Vue Basics (Vue 3 Directives):</b> Reference for v-for, v-if, v-show, v-model, and @click – <a href="https://www.telerik.com/blogs/vue-basics-comprehensive-guide-vue-3-directives" target="_blank">telerik.com</a></li>
+                            <li><b>W3Schools - CSS/JS Modal:</b> Reference for the pop-up box (fixed overlay) – <a href="https://www.w3schools.com/howto/howto_css_modals.asp" target="_blank">w3schools.com</a></li>
+                            <li><b>MDN Web Docs - localStorage:</b> Reference for saving the guestbook entries in the browser – <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank">developer.mozilla.org</a></li>
+                            <li><b>MDN Web Docs - object-fit:</b> Reference for fitting the manhwa cover images inside their boxes – <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit" target="_blank">developer.mozilla.org</a></li>
+                            <li><b>W3Schools:</b> Reference for Responsive Web Design (RWD) Grid layout basics – <a href="https://www.w3schools.com/css/css_rwd_intro.asp" target="_blank">w3schools.com</a></li>
+                            <li><b>W3C Markup &amp; CSS Validators:</b> Used to validate HTML5 and CSS3 compliance – <a href="https://validator.w3.org/" target="_blank">HTML Validator</a> | <a href="https://jigsaw.w3.org/css-validator/" target="_blank">CSS Validator</a></li>
+                            <li><b>AI Assist (Claude):</b> Starter template guide for Pop-up button and etc. – <a href="https://claude.ai/share/5adca0eb-8478-47e1-80fa-7a1755ee53b1">Ai AssistE</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="res-title">Manhwa Images Links</h3>
+                        <ol>
+                            <li>Villains are destined to die – <a href="https://www.goodreads.com/book/show/61398894-villains-are-destined-to-die-vol-1" target="_blank">Goodreads</a></li>
+                            <li>Who made me a princess – <a href="https://mitpressbookstore.mit.edu/book/9798891601154" target="_blank">MIT Press Bookstore</a></li>
+                            <li>I'll be the matriarch in this life – <a href="https://www.reddit.com/r/OtomeIsekai/comments/1chlzt0/any_recommendations_thats_also_for_male_audience/" target="_blank">Reddit (r/OtomeIsekai)</a></li>
+                            <li>Pharaoh's concubine – <a href="https://m.webnovel.com/comic/pharaoh%27s-concubine_18728338806914901" target="_blank">Webnovel</a></li>
+                            <li>The villainess turns the hourglass – <a href="https://www.goodreads.com/book/show/166395789-the-villainess-turns-the-hourglass-vol-1" target="_blank">Goodreads</a></li>
+                            <li>Actually, i was the real one – <a href="https://actually-i-was-the-real-one.fandom.com/wiki/Season_2" target="_blank">Fandom Wiki</a></li>
+                            <li>Author of my own destiny – <a href="https://www.reddit.com/r/OtomeIsekai/comments/1geab8j/author_of_my_own_destiny_does_this_get_any_better/" target="_blank">Reddit (r/OtomeIsekai)</a></li>
+                            <li>Doctor elise: the royal lady with the lamp – <a href="https://www.reddit.com/r/OtomeIsekai/comments/l9iasg/doctor_elise_okay_why_didnt_anyone_recommend_this/" target="_blank">Reddit (r/OtomeIsekai)</a></li>
+                            <li>Miss not so sidekick – <a href="https://www.reddit.com/r/OtomeIsekai/comments/1mgjbx6/miss_notso_sidekick_new_specials_run_has_started/" target="_blank">Reddit (r/OtomeIsekai)</a></li>
+                        </ol>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -192,7 +227,6 @@
                         <button type="button" :class="{ active: tab == 'kdrama' }" @click="tab = 'kdrama'">K-Dramas</button>
                     </div>
 
-                    <!-- Music list -->
                     <div v-show="tab == 'music'">
                         <h3 class="section-title">Music List</h3>
                         <div class="song-list">
@@ -200,7 +234,6 @@
                         </div>
                     </div>
 
-                    <!-- manhwa -->
                     <div v-show="tab == 'manhwa'">
                         <h3 class="section-title">Manhwa</h3>
                         <div class="manhwa-grid">
@@ -211,7 +244,6 @@
                         </div>
                     </div>
 
-                    <!-- K-dramas -->
                     <div v-show="tab == 'kdrama'">
                         <h3 class="section-title">K-Dramas</h3>
                         <img class="kdrama-img" src="../image/Kdramas.jpg" alt="Collage of my favorite K-dramas">
@@ -244,6 +276,7 @@
         Vue.createApp({
             data() {
                 return {
+                    // gallery
                     showPictures: true,
                     pictures: [
                         { src: "../image/image2.jpg", alt: "My life picture 2" },
@@ -262,37 +295,38 @@
                         { src: "../image/image15.jpg", alt: "My life picture 15" }
                     ],
 
+                    // more about me pop-up
                     showMore: false,
                     tab: "music",
 
                     songs: [
                         "Hate that i made you love me",
-                        "Drop dead",
-                        "Mata sa mata",
-                        "Isip",
-                        "La la lost you",
-                        "Take a chance with me",
-                        "Man I need",
-                        "Needy",
+                        "drop dead",
+                        "mata sa mata",
+                        "isip",
+                        "la la lost you",
+                        "take a chance with me",
+                        "man i need",
+                        "needy",
                         "Tally",
-                        "Bittersweet",
-                        "About you",
-                        "Snow on the beach",
-                        "Handlebars",
-                        "Ain't in la",
-                        "Strawberries and cig"
+                        "bittersweet",
+                        "about you",
+                        "snow on the beach",
+                        "handlebars",
+                        "ain't in la",
+                        "strawberries and cig"
                     ],
 
                     manhwas: [
-                        { title: "Villains are destined to die", image: "../image/villains are destined to die.jpg" },
-                        { title: "Who made me a princess", image: "../image/who made me a princess.jpg" },
-                        { title: "I'll be the matriarch in this life", image: "../image/i'll be the matriarch in this life.jpg" },
-                        { title: "Pharaoh's concubine", image: "../image/pharaoh's concubine.jpg" },
-                        { title: "The villainess turns the hourglass", image: "../image/the villainess turns the hourglass.jpg" },
-                        { title: "Actually, i was the real one", image: "../image/actually i was the real one.jpg" },
-                        { title: "Author of my own destiny", image: "../image/author of my own destiny.jpg" },
-                        { title: "Doctor Elise: the royal lady with the lamp", image: "../image/doctor elise the royal lady with the lamp.jpg" },
-                        { title: "Miss not so sidekick", image: "../image/miss not so sidekick.jpg" }
+                        { title: "villains are destined to die", image: "../image/villains are destined to die.jpg" },
+                        { title: "who made me a princess", image: "../image/who made me a princess.jpg" },
+                        { title: "i'll be the matriarch in this life", image: "../image/i'll be the matriarch in this life.jpg" },
+                        { title: "pharaoh's concubine", image: "../image/pharaoh's concubine.jpg" },
+                        { title: "the villainess turns the hourglass", image: "../image/the villainess turns the hourglass.jpg" },
+                        { title: "actually, i was the real one", image: "../image/actually, i was the real one.jpg" },
+                        { title: "author of my own destiny", image: "../image/author of my own destiny.jpg" },
+                        { title: "doctor elise: the royal lady with the lamp", image: "../image/doctor elise the royal lady with a lamp.jpg" },
+                        { title: "miss not so sidekick", image: "../image/miss not so sidekick.jpg" }
                     ],
 
                     kdramas: [
@@ -345,6 +379,7 @@
 
             methods: {
                 signGuestbook() {
+                    //to make sure both boxes are filled in
                     if (this.guestName == "" || this.guestMessage == "") {
                         alert("Please write your name and your message first!");
                         return;
@@ -359,6 +394,7 @@
                     this.guestName = "";
                     this.guestMessage = "";
 
+                    //to save the entries
                     localStorage.setItem("guestbook", JSON.stringify(this.entries));
                 }
             },
@@ -371,6 +407,9 @@
             }
         }).mount("#app");
     </script>
+
+</body>
+</html>
 
 </body>
 </html>
