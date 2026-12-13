@@ -70,7 +70,8 @@ h1 {
         'it it it it'
         'gallery gallery gallery gallery'
         'guestbook guestbook guestbook guestbook'
-        'connect connect connect connect';
+        'connect connect connect connect'
+        'resources resources resources resources';
     gap: 20px;
     align-items: start;
     padding-top: 10px;
@@ -85,9 +86,9 @@ h1 {
 .it { grid-area: it; }
 .hobbies { grid-area: hobbies; }
 .gallery-box { grid-area: gallery; }
-/* NEW */
 .guestbook { grid-area: guestbook; }
 .connect { grid-area: connect; }
+.resources { grid-area: resources; }
 
 .goals { margin-top: 25px; }
 .hobbies { margin-top: 40px; }
@@ -362,6 +363,20 @@ button {
     gap: 10px 40px;
 }
 
+/*resources*/
+.res-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.res-title {
+    color: #D6578A;
+    font-size: 18px;
+    margin-top: 0;
+}
+
 @media (max-width: 800px) {
     .bento {
         grid-template-columns: 1fr;
@@ -376,7 +391,8 @@ button {
             'goals'
             'gallery'
             'guestbook'
-            'connect';
+            'connect'
+            'resources';
     }
 
     .goals, .hobbies, .course {
@@ -392,6 +408,10 @@ button {
     }
 
     .guestbook-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .res-columns {
         grid-template-columns: 1fr;
     }
 }
